@@ -71,7 +71,7 @@ jobs:
               url: 'https://pizza-factory.cs329.click',
               apiKey: '${{ secrets.FACTORY_API_KEY }}',
             },
-          };" > src/config.js
+          };" > config.js
 
       - name: Create dist
         run: |
@@ -98,26 +98,6 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           name: package
-
-      - name: Write config file
-        run: |
-          echo "module.exports = {
-            jwtSecret: '${{ secrets.JWT_SECRET }}',
-            db: {
-              connection: {
-                host: '${{ secrets.DB_HOSTNAME }}',
-                user: '${{ secrets.DB_USERNAME }}',
-                password: '${{ secrets.DB_PASSWORD }}',
-                database: 'pizza',
-                connectTimeout: 60000,
-              },
-              listPerPage: 10,
-            },
-            factory: {
-              url: 'https://pizza-factory.cs329.click',
-              apiKey: '${{ secrets.FACTORY_API_KEY }}',
-            },
-          };" > src/config.js
 
       - name: Create OIDC token to AWS
         uses: aws-actions/configure-aws-credentials@v6.3.0
@@ -148,3 +128,12 @@ jobs:
       - name: Deploy new container
         run: |
           aws ecs update-service --cluster jwt-pizza-service --service jwt-pizza-service --force-new-deployment
+
+# JWT_SECRET
+# DB_HOSTNAME
+# DB_USERNAME
+# DB_PASSWORD
+# FACTORY_API_KEY
+# AWS_ACCOUNT
+# CI_IAM_ROLE
+# NET_ID
